@@ -223,6 +223,100 @@ main img, aside img {
   object-fit: contain;
   display: block;
 }
+/* ==========================================================================
+   4. shcedule
+   ========================================================================== */
+/* 1. Anchor wide container to the RIGHT side of <main> */
+#schedule-container {
+  width: 96%;
+  max-width: 680px;
+  margin-left: auto;
+  margin-right: 12px;
+  z-index: 5;
+}
+
+/* Override any layout limits from the inner #main tag */
+#schedule-container #main {
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  margin: 0;
+  display: block;
+}
+
+/* 2. Large Frosted Footer-Style Window Sticker */
+.center-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: rgba(180, 180, 180, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  color: #111111;
+  font-family: Arial, sans-serif;
+  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+  overflow: hidden;
+}
+
+/* 3. Large Sticker Title ("Walk-In schedule") */
+.center-table caption {
+  background-color: rgba(180, 180, 180, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #000000;
+  font-size: clamp(1.75rem, 2.8vw, 2.4rem);
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 20px 16px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.4);
+  border-radius: 12px 12px 0 0;
+  margin-bottom: -2px;
+}
+
+/* 4. Column Headers (Day, Start, Close) */
+.center-table th {
+  background-color: rgba(0, 0, 0, 0.15);
+  font-weight: bold;
+  font-size: clamp(1.4rem, 2.2vw, 1.9rem);
+  padding: 18px 20px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+/* 5. Tall, Spacious Table Rows */
+.center-table td {
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Left-align the Day column */
+.center-table td:first-child,
+.center-table th:first-child {
+  text-align: left;
+  padding-left: 28px;
+}
+
+.center-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Desktop & Tablet: Large portrait/map that fills the space cleanly */
+#target-image,
+main img {
+  width: auto;
+  max-width: 90%;
+  height: 56vh; /* Scales cleanly with screen height so there's no scrolling */
+  max-height: 520px;
+  object-fit: cover;
+  display: block;
+  border-radius: 10px;
+}
 
 /* ==========================================================================
    4. FOOTER
@@ -315,4 +409,96 @@ footer nav a:hover {
     font-size: 0.95rem;
     padding: 6px 8px;
   }
+  /* 1. Shrink the Book Now badge on mobile */
+  body > div:nth-child(1) > .book-bar {
+    width: 80px;
+    height: 80px;
+    top: calc(7.5vh + 72px);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  body > div:nth-child(1) > .book-bar a {
+    font-size: 1rem;
+    border-radius: 18px;
+  }
+
+  /* 2. Pull the schedule table up slightly now that the badge is smaller */
+  #schedule-container {
+    width: 92%;
+    max-width: 100%;
+    margin: 0 auto ;
+    transform: translateY(-28px);
+  }
+
+  .center-table {
+    font-size: 0.95rem;
+    table-layout: fixed;
+  }
+
+  .center-table caption {
+    font-size: 1.15rem;
+    padding: 10px 8px;
+  }
+
+  .center-table th {
+    font-size: 0.95rem;
+    padding: 8px 4px;
+  }
+
+  .center-table td {
+    padding: 7px 4px;
+  }
+
+  .center-table th:first-child,
+  .center-table td:first-child {
+    width: 44%;
+    padding-left: 12px;
+  }
+
+  .center-table th:not(:first-child),
+  .center-table td:not(:first-child) {
+    width: 28%;
+  }
+/* Mobile Responsiveness (Screens 768px and narrower) */
+
+  #schedule-container {
+    width: 92%;
+    max-width: 100%;
+    margin: 70px auto 16px auto; /* Pushes table down below the Book Now scissors */
+  }
+
+  .center-table {
+    font-size: 1rem; /* Fits all 3 columns comfortably */
+    table-layout: fixed; /* Prevents columns from pushing past screen width */
+  }
+
+  .center-table caption {
+    font-size: 1.2rem;
+    padding: 12px 8px;
+  }
+
+  .center-table th {
+    font-size: 1rem;
+    padding: 10px 4px;
+  }
+
+  .center-table td {
+    padding: 10px 4px;
+  }
+
+  /* Give the Day column slightly more room than Start/Close */
+  .center-table th:first-child,
+  .center-table td:first-child {
+    width: 44%;
+    padding-left: 12px;
+  }
+
+  .center-table th:not(:first-child),
+  .center-table td:not(:first-child) {
+    width: 28%;
+  }
 }
+
+
