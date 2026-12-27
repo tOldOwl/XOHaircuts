@@ -10,6 +10,26 @@ const viewImages = {
   'aboutus-btn': 'img/me.jpg'
 };
 
+// 2. Home pages - season greetings
+document.addEventListener("DOMContentLoaded", () => {
+  const mainImg = document.querySelector("#main img") || document.getElementById("target-image");
+  const greetingText = document.querySelector("aside h3") || document.querySelector(".box-text-wrapper h3");
+
+  const month = new Date().getMonth(); // 0 = Jan, 11 = Dec
+  let season = { img: "img/winter.jpg", text: "Seasons Greetings!<br>Merry Christmas! and Happy New Year!" };
+
+  if (month >= 2 && month <= 4) {
+    season = { img: "img/spring.png", text: "Spring Greetings!" };
+  } else if (month >= 5 && month <= 7) {
+    season = { img: "img/smrgrtg.png", text: "Summer Greetings!" };
+  } else if (month >= 8 && month <= 10) {
+    season = { img: "img/fall.png", text: "Fall Greetings!" };
+  }
+
+  if (mainImg) mainImg.src = season.img;
+  if (greetingText) greetingText.innerHTML = season.text;
+});
+
 // 3. HTML table string for the schedule
 const scheduleHTML = `
   <main id="main">
@@ -62,7 +82,7 @@ const scheduleHTML = `
 // 4. Dynamic text configurations
 const viewTexts = {
   'directory-btn': 'Just north of the mall,<br> across the ravine.<br>Bouquet / Espuella',
-  'schedule-btn': 'Walk-In<br>Schedule',
+  'schedule-btn': 'Walk-In Schedule<br>*walk-Ins are cash only.<br>**May close without notice',
   'aboutus-btn': 'Greetings! My name is Clint. I opened XO Haircuts in 2015. After many years of success cutting peoples hair.'
 };
 
